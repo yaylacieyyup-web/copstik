@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me(u) { return signedIn() && request.auth.uid == u; }
+    function small(n) { return request.resource.data.keys().size() <= n; }
+
+    // Kayıt (ilerleme): sadece sahibi okur/yazar
+    match /data/users/{u}/save {
+      allow read, delete: if me(u);
+      allow write: if me(u) && request.resource.data.keys().hasOnly(['s', 'ts'])
+                   && request.resource.data.s is string && request.resource.data.s.size() < 900000;
+    }
+    // Liderlik tablosu: giriş yapan herkes okur, sadece sahibi yazar
+    match /lb/{u} {
+      allow read: if signedIn();
+      allow delete: if me(u);
+      allow write: if me(u) && small(20) && request.resource.data.uid == u;
+    }
+    // Herkese açık oyuncu kartı (arkadaş kodu, kasaba)
+    match /pl/{u} {
+      allow read: if signedIn();
+      allow delete: if me(u);
+      allow write: if me(u) && small(20) && request.resource.data.fr.size() <= 30;
+    }
+    // Arkadaşlara giden hazır mesajlar / meydan okumalar
+    match /sm/{u} {
+      allow read: if signedIn();
+      allow delete: if me(u);
+      allow write: if me(u) && small(10);
+    }
+    // Takma ad: sadece listedeki kelimelerin numaraları (serbest yazı yok)
+    match /nk/{u} {
+      allow read: if signedIn();
+      allow delete: if me(u);
+      allow write: if me(u) && request.resource.data.keys().hasOnly(['a', 'b', 'n'])
+                   && request.resource.data.a is int && request.resource.data.a >= 0 && request.resource.data.a < 40
+                   && request.resource.data.b is int && request.resource.data.b >= 0 && request.resource.data.b < 40
+                   && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 99;
+    }
+  }
+}

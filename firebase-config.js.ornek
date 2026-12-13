@@ -1,0 +1,8 @@
+// Firebase konsolu > Proje ayarları > Uygulamalarınız > Web uygulaması > "Yapılandırma" kısmındaki değerler.
+// Bu bilgiler gizli değildir (her web sitesinde görünür); güvenliği firestore.rules sağlar.
+window.FIREBASE_CONFIG = {
+  apiKey: "BURAYA",
+  authDomain: "PROJE.firebaseapp.com",
+  projectId: "PROJE",
+  appId: "BURAYA"
+};
