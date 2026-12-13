@@ -1,0 +1,46 @@
+# itch.io sayfası için hazır metinler
+
+## Başlık
+Çöpstik: Sürpriz Kutusu
+
+## Kısa açıklama (Short description / tagline)
+30 mini oyun, hikâye modu ve sürpriz dolu bir çöp adam macerası!
+
+## Açıklama (Description)
+Çöpstik'le her tur bir sürpriz! Kutuyu aç, hangi oyunun çıkacağını gör ve 3 canın bitmeden olabildiğince ileri git.
+
+🎁 **30 farklı mini oyun:** çatılarda koşu, balık avı, sörf, düello, sokak kavgası, pizza ustalığı ve daha fazlası
+🗺️ **Macera modu:** mahalle mahalle ilerle, karakterlerle tanış, Hurda Robot'u alt et
+♾️ **Sonsuz Mod** ve her gün yenilenen **Günün Turu**
+👕 **Dolap:** altınlarınla karakter, atkı, şapka, aura ve dans al
+🏰 **Kasabam:** kendi kasabanı kur ve büyüt
+🤝 **2 Kişi Düello:** aynı cihazda arkadaşınla yarış
+🏅 44 rozet ve günlük görevler
+
+Klavyeyle (← → Boşluk) ya da telefonda dokunarak oynanır. İlerlemen bu cihazda saklanır.
+
+👉 Hesap açıp ilerlemeni her cihazda sürdürmek, liderlik tablosu ve arkadaş sistemi için tam sürüm:
+https://yaylacieyyup-web.github.io/copstik/
+
+Yapımcı: Yaylacı Games
+
+## Ayarlar (form alanları)
+- Kind of project: **HTML**
+- Uploads: **copstik-itch.zip** → "This file will be played in the browser" kutusunu işaretle
+- Embed options: **Embed in page**, boyut **960 × 540**
+  - ✅ Mobile friendly (Orientation: Default)
+  - ✅ Fullscreen button
+  - ✅ Automatically start on page load (isteğe bağlı)
+- Classification: **Games**
+- Release status: **Released**
+- Pricing: **No payments** (ya da bağış için "Donate")
+- Genre: **Action**
+- Tags: stickman, minigames, casual, arcade, 2d, cute, local-multiplayer, singleplayer, turkish, story-rich
+- Custom noun: (boş bırak)
+- Language: Turkish
+- Inputs: Keyboard, Touchscreen
+- Visibility: önce **Draft** ile kaydet, deneyip sonra **Public** yap
+
+## Görseller
+- Cover image: kapak-630x500.png
+- Screenshots: ekran-0 … ekran-4 png dosyaları
