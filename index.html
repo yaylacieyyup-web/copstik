@@ -462,6 +462,9 @@ body.bigt .panel .pbody,body.bigt #ovIn{zoom:1.15}body.bigt .mb small,body.bigt 
 .acc .dng{color:#ff8a8a}
 .acc .frsafe a{color:#7cf5ff}
 .accgo{display:block;margin:12px auto 0}
+.accgt{display:none;font:700 20px/1.3 Fredoka,sans-serif;margin:0 0 6px}
+body.gate .accgt{display:block}body.gate #pAcc .back{visibility:hidden}
+.menu{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -523,7 +526,7 @@ body.bigt .panel .pbody,body.bigt #ovIn{zoom:1.15}body.bigt .mb small,body.bigt 
 <div id="pStat" class="scr panel" hidden><header><button class="back">‹ Geri</button><h2>İstatistik</h2></header><div class="pbody" id="stList"></div></div>
 <div id="pAcc" class="scr panel" hidden><header><button class="back">‹ Geri</button><h2>Hesap</h2></header><div class="pbody acc">
  <div id="accOut">
-  <p class="accp">Hesap açarsan ilerlemen her cihazda seninle olur; liderlik tablosu ve arkadaşlar açılır. Hesapsız da oynayabilirsin, o zaman ilerlemen sadece bu cihazda kalır.</p>
+  <p class="accgt">Hoş geldin! 👋 Oynamak için önce hesap oluştur ya da giriş yap.</p><p class="accp">Hesabınla ilerlemen her cihazda seninle olur; liderlik tablosu ve arkadaşlar açılır.</p>
   <button class="btn gbtn" id="accG"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Google ile devam et</button>
   <div class="accor"><span>ya da e-posta ile</span></div>
   <input id="accE" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="E-posta adresin">
@@ -3148,7 +3151,7 @@ let spT=null;
 function splashGo(){clearTimeout(spT);const sp=$('splash');
  if(spStep===0){spStep=1;sp.classList.add('go');playLogo();spT=setTimeout(splashGo,3600);return}
  if(spStep===1){spStep=2;sp.classList.add('s2');setMusic(MUS.war);spT=setTimeout(splashGo,2600);return}
- if(spStep===2){spStep=3;sp.classList.add('out');setUI('menu');title();setTimeout(()=>{sp.hidden=true},520)}}
+ if(spStep===2){spStep=3;sp.classList.add('out');introGo();setTimeout(()=>{sp.hidden=true},520)}}
 $('splash').addEventListener('pointerdown',e=>{e.preventDefault();if(spStep>=1&&!justU)splashGo()});
 // ses kilidi: tarayıcı izin verirse açılışta hemen çalar, vermezse ilk dokunuşta açılır
 let unlocked=false,justU=false;
@@ -3206,9 +3209,9 @@ function nmUI(){const b=$('nmB');if(b){b.textContent=save.nm?save.nm:'İsim ver'
  const h=$('hNm');if(h){h.hidden=false;h.textContent=save.nm?save.nm+' ✏️':'✏️ İsim ver'}const d=$('dT');if(d)d.textContent=nmGen(nmName())+' Dolabı'}
 let nmPrev=null;
 function nmOpen(){const D=$('nmD'),I=$('nmI');nmPrev=document.activeElement;I.value=save.nm||'';$('nmW').textContent='';D.hidden=false;setTimeout(()=>{I.focus();I.select()},50)}
-function nmClose(){$('nmD').hidden=true;const f=nmPrev;setTimeout(()=>{try{f&&f!==document.body&&f.focus()}catch(e){}},60)}
+function nmClose(fc){if(INTRO===2&&!fc)return;$('nmD').hidden=true;const f=nmPrev;setTimeout(()=>{try{f&&f!==document.body&&f.focus()}catch(e){}},60)}
 function nmSave(){const v=nmClean($('nmI').value);if(!v){$('nmW').textContent='Bir isim yaz ya da 🎲 ile rastgele seç.';return}if(v.length<2){$('nmW').textContent='İsim en az 2 harf olmalı.';return}
- const first=!save.nm;save.nm=v;store();nmUI();nmClose();sfx('coin');toast(first?`Merhaba <b>${v.replace(/[<>&]/g,'')}</b>! Artık bir adın var.`:`Yeni adın: <b>${v.replace(/[<>&]/g,'')}</b>`);if(ui==='panel'&&!$('pAdv').hidden)advUI()}
+ const first=!save.nm,wasI=INTRO===2;save.nm=v;save.nmAsk=1;store();nmUI();nmClose(1);if(wasI)introEnd();sfx('coin');toast(first?`Merhaba <b>${v.replace(/[<>&]/g,'')}</b>! Artık bir adın var.`:`Yeni adın: <b>${v.replace(/[<>&]/g,'')}</b>`);if(ui==='panel'&&!$('pAdv').hidden)advUI()}
 function nmAuto(n){if(save.nm||save.nmAsk||!save.tut||ui!=='menu')return;if(!$('rw').hidden||!$('ov').hidden){if((n||0)<8)setTimeout(()=>nmAuto((n||0)+1),1500);return}save.nmAsk=1;store();nmOpen()}
 $('nmB').onclick=()=>{audio();nmOpen()};$('hNm').onclick=()=>{audio();nmOpen()};$('nmS').onclick=nmSave;$('nmX').onclick=nmClose;
 $('nmR').onclick=()=>{let v;do v=NMR[Math.random()*NMR.length|0];while(v===$('nmI').value&&NMR.length>1);$('nmI').value=v;$('nmW').textContent='';sfx('tick')};
@@ -3283,6 +3286,14 @@ $('bLb').onclick=()=>{audio();openPanel('pLb');lbLoad()};document.querySelectorA
 $('mVs').onclick=()=>{audio();vsPick()};$('vsG').onclick=()=>{vsClose();vsMode('gun2')};$('vsR').onclick=()=>{vsClose();vsMode('ragdoll2')};$('vsX').onclick=vsClose;$('vsD').addEventListener('click',e=>{if(e.target.id==='vsD')vsClose()});$('vsD').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();vsClose()}});$('mDif').onclick=e=>{e.stopPropagation();audio();cycleDif()};$('mChest').onclick=()=>{audio();openChest()};$('rw').addEventListener('click',e=>{if(e.target.id==='rw')rwHide()});
 fit();addEventListener('resize',()=>{if(wantDpr()!==dpr)fit();layout()});setUI('splash');fsSync();
 
+/* ---------- Açılış sırası: logo → başlık → kayıt → isim → menü ---------- */
+let INTRO=0;
+function introGo(){ui='intro';document.body.dataset.ui='splash';$('menu').hidden=true;document.querySelectorAll('.panel').forEach(p=>p.hidden=true);
+ if(hasAcc())Promise.race([FBA.ready(),new Promise(r=>setTimeout(r,10000))]).then(()=>{if(FBA.me())introName();else gateOpen()});else introName()}
+function gateOpen(){INTRO=1;document.body.classList.add('gate');$('accM').textContent='';accUI();$('pAcc').hidden=false;setTimeout(()=>$('accG').focus({preventScroll:true}),60)}
+function introName(){INTRO=2;let n=0;const go=()=>{if(!cloudDone&&n++<16){setTimeout(go,400);return}
+ if(save.nm){introEnd();return}$('nmX').hidden=true;nmOpen()};go()}
+function introEnd(){INTRO=0;$('nmX').hidden=false;setUI('menu');title()}
 /* ---------- Hesap (Firebase sürümü) ---------- */
 function hasAcc(){return!!(window.FBA&&FBA.ok)}
 function needAcc(el,what){if(hasAcc()){el.textContent=what+' için hesabınla giriş yap. ';const b=document.createElement('button');b.className='btn accgo';b.textContent='Giriş yap / Kayıt ol';b.onclick=()=>{audio();openAcc()};el.appendChild(b)}else el.textContent=what+', oyun claude.ai\'de giriş yapılmış bir hesapla açıldığında çalışır.'}
@@ -3303,7 +3314,7 @@ function accInit(){if(!hasAcc())return;$('bAcc').hidden=false;$('srAcc').hidden=
  $('accNkB').onclick=accNkOpts;
  $('accOutB').onclick=()=>accDo(async()=>{try{if(CREF){save.ts=Date.now();await CREF.set({s:JSON.stringify(save),ts:save.ts})}}catch(e){}await FBA.logout()},'accM2');
  $('accDel').onclick=()=>{if(!confirm('Hesabın ve bütün ilerlemen kalıcı olarak silinecek. Emin misin?'))return;accDo(()=>FBA.wipe(),'accM2')};
- FBA.onChange(u=>{if(u){LB.db=null;LB.id=null;CREF=null;cLast='';cloudDone=0;FR.t=0;cloudInit().then(()=>{accUI();toast('Giriş yapıldı, ilerlemen hesabına kaydediliyor ✔');if(!$('pAcc').hidden)closePanel()})}else{try{localStorage.removeItem('copstik-v4');localStorage.removeItem('copstik-v3')}catch(e){}location.reload()}});
+ FBA.onChange(u=>{if(u){LB.db=null;LB.id=null;CREF=null;cLast='';cloudDone=0;FR.t=0;cloudInit().then(()=>{accUI();toast('Giriş yapıldı, ilerlemen hesabına kaydediliyor ✔');if(INTRO===1){$('pAcc').hidden=true;document.body.classList.remove('gate');introName()}else if(!$('pAcc').hidden)closePanel()})}else{try{localStorage.removeItem('copstik-v4');localStorage.removeItem('copstik-v3')}catch(e){}location.reload()}});
  FBA.ready().then(accUI)}
 
 applyOpts();meta();chips();title();requestAnimationFrame(frame);cloudInit();try{accInit()}catch(e){}setInterval(()=>{const qd=$('qDot');if(qd)qd.hidden=!quests().some(o=>!o.done)},4000);
