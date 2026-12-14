@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Çöpstik · Gizlilik</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;background:#0d0820;color:#eee}h1,h2{color:#ffd84d}a{color:#7cf5ff}</style></head>
+<title>Çöpstik · Gizlilik / Privacy</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;background:#0d0820;color:#eee}h1,h2{color:#ffd84d}a{color:#7cf5ff}.lg{display:flex;gap:8px;margin:0 0 16px}.lg a{border:1px solid #7cf5ff55;border-radius:99px;padding:4px 12px;text-decoration:none}[hidden]{display:none}</style></head>
 <body>
+<div class="lg"><a href="#tr" data-l="tr">Türkçe</a><a href="#en" data-l="en">English</a></div>
+<section id="tr" lang="tr">
 <h1>Çöpstik: Sürpriz Kutusu · Gizlilik</h1>
-<p><b>Son güncelleme:</b> 13 Aralık 2026 · <b>İletişim:</b> <a href="mailto:yaylacieyyup@gmail.com">yaylacieyyup@gmail.com</a></p>
-<h2>Hesapsız oynamak</h2>
-<p>Oyun hesap açmadan oynanabilir. Bu durumda ilerlemen sadece kendi cihazında (tarayıcının hafızasında) durur, bize hiçbir bilgi gelmez.</p>
+<p><b>Son güncelleme:</b> 14 Aralık 2026 · <b>İletişim:</b> <a href="mailto:yaylacieyyup@gmail.com">yaylacieyyup@gmail.com</a></p>
+<h2>Hesap</h2>
+<p>Oyunun kendi sitesinde oynamak için hesap açmak gerekir; böylece ilerlemen her cihazda seninle olur. itch.io gibi oyun sitelerindeki sürümde hesap yoktur: orada ilerlemen sadece kendi cihazında (tarayıcının hafızasında) durur ve bize hiçbir bilgi gelmez.</p>
 <h2>Hesap açarsan ne saklanır?</h2>
 <ul>
 <li><b>Giriş bilgisi:</b> E-posta adresin (ya da Google hesabın) Google Firebase tarafından giriş için saklanır. Şifreni biz göremeyiz.</li>
@@ -23,4 +25,34 @@
 <h2>Hizmet sağlayıcı</h2>
 <p>Giriş ve veri saklama Google Firebase ile yapılır. Reklam ya da izleme yoktur.</p>
 <p><a href="./">← Oyuna dön</a></p>
+</section>
+<section id="en" lang="en">
+<h1>Çöpstik: Surprise Box · Privacy</h1>
+<p><b>Last updated:</b> 14 December 2026 · <b>Contact:</b> <a href="mailto:yaylacieyyup@gmail.com">yaylacieyyup@gmail.com</a></p>
+<h2>Account</h2>
+<p>To play on the game's own website you need an account, so your progress follows you to every device. The version on game sites such as itch.io has no accounts: there your progress stays only on your own device (in the browser's storage) and nothing is sent to us.</p>
+<h2>What is stored if you create an account?</h2>
+<ul>
+<li><b>Sign-in details:</b> Your email address (or Google account) is stored by Google Firebase so you can sign in. We can't see your password.</li>
+<li><b>Game progress:</b> Game data such as gold, level, town and badges.</li>
+<li><b>Nickname:</b> A nickname picked from a ready-made list (for example "Happy Panda 42"). Your real name is never asked for.</li>
+<li><b>Leaderboard and friends:</b> Your scores, your friend code, the friends you add, preset messages and challenges.</li>
+</ul>
+<h2>Who can see what?</h2>
+<p>Other players can only see your nickname, your scores and your town. Your email address and the name you give your stickman are never shown to anyone. There is no free typing in the game; only preset messages can be sent.</p>
+<h2>Children</h2>
+<p>Children under 13 should create their account together with a parent or guardian.</p>
+<h2>Deleting your account</h2>
+<p>In the game, <b>Account → Delete account</b> permanently deletes your account and all of your game data.</p>
+<h2>Service provider</h2>
+<p>Sign-in and data storage are handled by Google Firebase. There are no ads and no tracking.</p>
+<p><a href="./">← Back to the game</a></p>
+</section>
+<script>
+(function(){var l=location.hash==='#en'||location.hash==='#tr'?location.hash.slice(1):null;
+if(!l){try{l=localStorage.getItem('copstik-lang')}catch(e){}}
+if(l!=='tr'&&l!=='en')l=/^tr/i.test(navigator.language||'')?'tr':'en';
+function show(x){document.getElementById('tr').hidden=x!=='tr';document.getElementById('en').hidden=x!=='en';document.documentElement.lang=x;document.title=x==='en'?'Çöpstik · Privacy':'Çöpstik · Gizlilik'}
+show(l);document.querySelectorAll('[data-l]').forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.dataset.l);history.replaceState(null,'','#'+a.dataset.l)}});})();
+</script>
 </body></html>
